@@ -1,0 +1,27 @@
+{
+  "name": "landing-kit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "wp:start": "wp-env start",
+    "wp:stop": "wp-env stop",
+    "wp:cli": "wp-env run cli wp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caioduartedev/landing-kit.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/caioduartedev/landing-kit/issues"
+  },
+  "homepage": "https://github.com/caioduartedev/landing-kit#readme",
+  "devDependencies": {
+    "@wordpress/env": "^12.2.0"
+  }
+}
