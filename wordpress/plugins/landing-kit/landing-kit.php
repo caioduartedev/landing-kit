@@ -2,18 +2,18 @@
 
 /**
  * Plugin Name: Landing Kit
- * Description: Lading page post type and parsed Gutenberg blocks exposed to the REST API, for a headless Next.js front end.
+ * Description: Landing page post type and parsed Gutenberg blocks exposed to the REST API, for a headless Next.js front end.
  * Version: 0.1.0
  * Requires at least: 6.5
  * Requires PHP: 8.0
- * Licence: GPL-2.0-or-later
+ * License: GPL-2.0-or-later
  * Text Domain: landing-kit
  */
 
 defined('ABSPATH') || exit;
 
 /**
- * "Landing page" post type. Editors build each page in the block editor;
+ * "Landing page" post type. Editors build each page in the block editor.
  */
 function landing_kit_register_post_type(): void
 {
@@ -85,7 +85,6 @@ function landing_kit_clean_blocks(array $blocks): array
   }
   return $clean;
 }
-
 
 /**
  * Registers the post type before flushing, so /landing/... permalinks work right after activation.
