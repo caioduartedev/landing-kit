@@ -28,7 +28,7 @@ function landing_kit_register_post_type(): void
       ),
       'public'       => true,
       'show_in_rest' => true,
-      'rest_base'    => 'landingX',
+      'rest_base'    => 'landing',
       'menu_icon'    => 'dashicons-layout',
       'supports'     => array('title', 'editor', 'excerpt', 'thumbnail', 'revisions'),
       'has_archive'  => false,
