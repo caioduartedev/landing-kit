@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getLandings } from "@/lib/wp";
+import { getLandings, plainText } from "@/lib/wp";
 
 export const dynamic = "force-static";
 
@@ -17,7 +17,7 @@ export default async function Home() {
         {landings.map((landing) => (
           <li key={landing.id}>
             <Link href={`/${landing.slug}`}>
-              {landing.title.rendered.replace(/<[^>]*>/g, "")}
+              {plainText(landing.title.rendered)}
             </Link>
           </li>
         ))}

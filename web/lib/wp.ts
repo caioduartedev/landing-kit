@@ -32,7 +32,24 @@ export function getLandings(): Promise<Landing[]> {
 
 export async function getLanding(slug: string): Promise<Landing | null> {
   const list = await wp<Landing[]>(
-    `landing?slug=${encodeURIComponent(slug)}&_fields=id,slug,title,excerpt,blocks`,
+    `landing?slug=${encodeURIComponent(
+      slug
+    )}&_fields=id,slug,title,excerpt,blocks`
   );
   return list[0] ?? null;
+}
+
+// WordPress sends titles as HTML (wptexturize + convert_chars): "’" arrives as "&#8217;" and "&" as "&#038;".
+// Strips tags and decodes entities so the title works as plain text (link, <h1>, <title>).
+export function plainText(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replace(/&#(\d+);/g, (_, code: string) =>
+      String.fromCodePoint(Number(code))
+    )
+    .replace(/&nbsp;/g, "\u00a0")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&"); // Last, so "&amp;#8217;" stays as the literal text "&#8217;".
 }
