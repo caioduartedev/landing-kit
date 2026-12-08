@@ -55,7 +55,7 @@ function landing_kit_register_rest_fields(): void
       'schema'       => array(
         'description' => __('Parsed Gutenberg blocks.', 'landing-kit'),
         'type'        => 'array',
-        'context'     => array('view', 'edit'),
+        'context'     => array('view'),
       ),
     )
   );
